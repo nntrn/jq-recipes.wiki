@@ -17,6 +17,16 @@ $ jq -n 'now | strflocaltime("%H:%M")'
 
 $ jq -n 'now | todate'
 "2023-07-07T04:00:29Z"
+
+$ echo '"2023-07-07T04:00:29Z"' | jq -c 'strptime("%Y-%m-%dT%H:%M:%SZ")'
+[2023,6,7,4,0,29,5,187]
+
+$ jq -nc 'now | localtime'
+[2023,6,7,18,39,34.41610598564148,5,187]
+
+$  jq -nc 'now | gmtime'
+[2023,6,7,23,40,41.17337107658386,5,187]
+
 ```
 
 Resources:
