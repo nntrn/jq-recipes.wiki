@@ -17,3 +17,15 @@ $ echo "$STRING" | jq -Rr 'include "text"; wrap_text(.)'
   pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
   deserunt mollit anim id est laborum.
 ```
+
+
+## Smart quotes
+
+```jq
+def smart_quotes($s): $s | if (test("[ ?]";"x")) then "\([39]|implode)\($s)\([39]|implode)" else $s end;
+```
+
+```sh
+jq -r -n 'env | to_entries | map("\(.key)=\(smart_quotes(.value))") | join("\n")'
+
+```
