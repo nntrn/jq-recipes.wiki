@@ -3,6 +3,22 @@ def fromdateiso8601: strptime("%Y-%m-%dT%H:%M:%SZ")|mktime;
 def todateiso8601: strftime("%Y-%m-%dT%H:%M:%SZ");
 def fromdate: fromdateiso8601;
 def todate: todateiso8601;
+
+def duration($dt1;$dt2;$fmt):
+  ($dt1|strptime($fmt)|strftime("%s")|tonumber) as $date1 |
+  ($dt2|strptime($fmt)|strftime("%s")|tonumber) as $date2 |
+  $date2 - $date1;
+
+def seconds_to_days($seconds): ($seconds / 86400);
+def days_to_years($days): ($days / 365);
+
+def precision($points):
+  . as $input | $input
+  | tostring
+  | split(".")
+  | [.[0], (.[1]|split("")|.[0:($points|tonumber)]|join(""))? ]
+  | join(".")
+  | tonumber;
 ```
 
 ```console
