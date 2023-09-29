@@ -1,9 +1,6 @@
-# jq-recipes
-
 [https://nntrn.github.io/jq-recipes](https://nntrn.github.io/jq-recipes)
 
 ----
-
 
 timestamp
 
